@@ -1,0 +1,6 @@
+---
+- name: Restart app service
+  systemd:
+    name: project2-app
+    state: restarted
+    daemon_reload: yes

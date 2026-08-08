@@ -1,0 +1,14 @@
+[Unit]
+Description=Project 2 Node.js Application
+After=network.target
+
+[Service]
+Type=simple
+Restart=always
+WorkingDirectory=/opt/project2/app
+ExecStart=/usr/bin/node index.js
+User=tanoshi
+Group=tanoshi
+
+[Install]
+WantedBy=multi-user.target

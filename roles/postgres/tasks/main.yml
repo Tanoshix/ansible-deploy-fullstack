@@ -1,0 +1,11 @@
+---
+- name: Ensure PostgreSQL is not running from system package
+  service:
+    name: postgresql
+    state: stopped
+    enabled: no
+  ignore_errors: yes
+
+- name: Note about container PostgreSQL
+  debug:
+    msg: "Using containerized PostgreSQL from previous projects"

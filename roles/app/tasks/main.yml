@@ -1,0 +1,28 @@
+---
+- name: Install Node.js
+  dnf:
+    name: nodejs
+    state: present
+
+- name: Create app directory
+  file:
+    path: /opt/project2/app
+    state: directory
+
+- name: Copy application files
+  copy:
+    src: /home/tanoshi/Project2/app/
+    dest: /opt/project2/app/
+    owner: tanoshi
+    group: tanoshi
+
+- name: Install npm dependencies
+  npm:
+    path: /opt/project2/app
+    state: present
+
+- name: Create systemd service for app
+  template:
+    src: app.service.j2
+    dest: /etc/systemd/system/project2-app.service
+  notify: Restart app service

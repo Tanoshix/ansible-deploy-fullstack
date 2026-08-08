@@ -1,0 +1,10 @@
+---
+- name: Deploy Full Stack Application
+  hosts: servers
+  become: yes
+
+  roles:
+    - common
+    - postgres
+    - app
+    - nginx
